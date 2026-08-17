@@ -14,14 +14,16 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building project'
-                bat 'mvn -f bhoom2\\pom.xml clean compile'
+                // Removed the -f flag so it looks in the workspace root
+                bat 'mvn clean compile'
             }
         }
 
         stage('Run Selenium Tests') {
             steps {
                 echo 'Running Selenium tests'
-                bat 'mvn -f bhoom2\\pom.xml test'
+                // Removed the -f flag here as well
+                bat 'mvn test'
             }
         }
     }
